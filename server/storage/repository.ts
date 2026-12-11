@@ -141,7 +141,9 @@ export function createEmptyDb(): DeskDatabase {
   };
 }
 
-const DB_PATH = path.resolve(process.cwd(), 'data', 'desk_db.json');
+const DB_PATH = process.env.VERCEL
+  ? path.resolve('/tmp', 'desk_db.json')
+  : path.resolve(process.cwd(), 'data', 'desk_db.json');
 
 export function loadDb(): DeskDatabase {
   try {
